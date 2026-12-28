@@ -49,29 +49,10 @@ Languages represented in my public GitHub repositories:
 ## ✦ CHRONICLES · GITHUB STATS
 
 <!-- AUTO-STATS:START -->
-<div align="center">
 
-| Public repositories | Contributions in preceding year | Followers |
-| :---: | :---: | :---: |
-| **9** | **264** | **1** |
+<p align="center"><img src="assets/github-stats.svg" width="100%" alt="Public repos 9, stars 4, followers 1, forks 0; primary languages by project count" /></p>
 
-</div>
-
-<sub>Snapshot: 28 Dec 2026. The repository count includes this profile; contributions were observed before its creation.</sub>
-
-### MOST USED LANGUAGES
-
-Distribution by primary language across eight public projects, excluding this profile:
-
-| Language | Projects |
-| :--- | :--- |
-| Python | ███ 3 |
-| Java | ██ 2 |
-| Kotlin | █ 1 |
-| JavaScript | █ 1 |
-| HTML | █ 1 |
-
-<sub>Counts by repository, not code volume. <a href="https://github.com/EfrainDs3?tab=repositories">View source repositories</a>.</sub>
+<sub>Updated 2026-12-28 17:00 UTC. Language distribution is by primary language across public projects, excluding this profile. Contributions and streak are shown separately. </sub>
 
 <!-- AUTO-STATS:END -->
 
@@ -90,17 +71,10 @@ Distribution by primary language across eight public projects, excluding this pr
 ## ✦ TROPHIES
 
 <!-- AUTO-TROPHIES:START -->
-<div align="center">
 
-| 🏆 Public project milestones | ✦ |
-| :--- | :---: |
-| Public projects before profile creation | **8** |
-| Public projects with at least one star | **4** |
-| Public portfolio | **Online link** |
+<p align="center"><img src="assets/github-trophies.svg" width="100%" alt="The Forge: 8/5; Crimson Star: 4/5; The Arsenal: 5/3; The Fellowship: 1/5" /></p>
 
-</div>
-
-<sub>Verified repository milestones, 28 Dec 2026. Not official GitHub achievement badges.</sub>
+<sub>Custom milestones based on actual public data, not official GitHub achievement badges. Updated 2026-12-28 17:00 UTC.</sub>
 
 <!-- AUTO-TROPHIES:END -->
 

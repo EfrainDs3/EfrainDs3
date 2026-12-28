@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/berserk-banner.png" width="100%" alt="The Black Swordsman — crimson eclipse, medieval sword and dark mountains" />
+  <img src="assets/berserk-banner-animated.svg" width="100%" alt="The Black Swordsman — crimson eclipse, medieval sword and dark mountains" />
   <h1>THE BLACK SWORDSMAN</h1>
   <p><b>EFRAIN TORRES</b></p>
   <p><b>Software developer in training · Perú</b></p>

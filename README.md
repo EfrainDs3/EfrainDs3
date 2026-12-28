@@ -1,9 +1,10 @@
 <div align="center">
-  <img src="assets/berserk-banner.png" width="100%" alt="The Black Swordsman — crimson eclipse, medieval sword and dark mountains" />
+  <img src="assets/eclipse.svg" width="100%" alt="The Black Swordsman — crimson eclipse, medieval sword and dark mountains" />
   <h1>THE BLACK SWORDSMAN</h1>
   <p><b>EFRAIN TORRES</b></p>
   <p><b>Software developer in training · Perú</b></p>
   <p><i>STRUGGLE. ENDURE. SURVIVE.</i></p>
+  <img src="assets/eclipse-pulse.svg" width="100%" alt="Animated crimson eclipse divider" />
   <a href="https://efrainds3.github.io/"><img src="https://img.shields.io/badge/PORTFOLIO-8d2231?style=for-the-badge&logo=githubpages&logoColor=white" alt="Portfolio" /></a>
   <a href="https://github.com/EfrainDs3?tab=repositories"><img src="https://img.shields.io/badge/REPOSITORIES-17171a?style=for-the-badge&logo=github&logoColor=white" alt="Repositories" /></a>
 </div>
@@ -47,6 +48,7 @@ Languages represented in my public GitHub repositories:
 
 ## ✦ CHRONICLES · GITHUB STATS
 
+<!-- AUTO-STATS:START -->
 <div align="center">
 
 | Public repositories | Contributions in preceding year | Followers |
@@ -71,6 +73,8 @@ Distribution by primary language across eight public projects, excluding this pr
 
 <sub>Counts by repository, not code volume. <a href="https://github.com/EfrainDs3?tab=repositories">View source repositories</a>.</sub>
 
+<!-- AUTO-STATS:END -->
+
 ## ✦ THE LONG ROAD · ACTIVITY STREAK
 
 <p align="center">
@@ -85,6 +89,7 @@ Distribution by primary language across eight public projects, excluding this pr
 
 ## ✦ TROPHIES
 
+<!-- AUTO-TROPHIES:START -->
 <div align="center">
 
 | 🏆 Public project milestones | ✦ |
@@ -97,7 +102,9 @@ Distribution by primary language across eight public projects, excluding this pr
 
 <sub>Verified repository milestones, 28 Dec 2026. Not official GitHub achievement badges.</sub>
 
-<sub>The streak and activity graph use live public GitHub data; the other cards are dated snapshots. See my <a href="https://github.com/EfrainDs3">GitHub activity</a> for the original source.</sub>
+<!-- AUTO-TROPHIES:END -->
+
+<sub>The streak and activity graph use live public GitHub data; the other cards are based on public repository metrics. See my <a href="https://github.com/EfrainDs3">GitHub activity</a> for the original source.</sub>
 
 ---
 

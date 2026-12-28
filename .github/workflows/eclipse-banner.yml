@@ -1,0 +1,76 @@
+name: Animated Berserk banner
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/berserk-banner.png'
+      - '.github/workflows/eclipse-banner.yml'
+permissions:
+  contents: write
+concurrency:
+  group: eclipse-profile-metrics
+  cancel-in-progress: false
+jobs:
+  animate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Create lossless SVG wrapper with animated corona
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s assets/berserk-banner.png
+          original_hash=$(sha256sum assets/berserk-banner.png)
+          output=assets/berserk-banner-animated.svg
+          {
+            cat <<'SVG'
+          <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2123" height="741" viewBox="0 0 2123 741" role="img" aria-label="Berserk banner with slowly glowing crimson eclipse">
+            <defs>
+              <radialGradient id="corona" gradientUnits="userSpaceOnUse" cx="1375" cy="170" r="260">
+                <stop offset="0" stop-color="#ff182a" stop-opacity="0"/>
+                <stop offset=".58" stop-color="#ff182a" stop-opacity="0"/>
+                <stop offset=".66" stop-color="#ff3548" stop-opacity=".07"/>
+                <stop offset=".73" stop-color="#ff4050" stop-opacity=".45"/>
+                <stop offset=".81" stop-color="#ff2538" stop-opacity=".28"/>
+                <stop offset=".91" stop-color="#c61025" stop-opacity=".12"/>
+                <stop offset="1" stop-color="#c61025" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <style>
+              @keyframes eclipse-glow { 0%, 100% { opacity: .12; } 50% { opacity: .95; } }
+              .corona { opacity: .35; mix-blend-mode: screen; animation: eclipse-glow 6s ease-in-out infinite; }
+              @media (prefers-reduced-motion: reduce) { .corona { animation: none; opacity: .12; } }
+            </style>
+          SVG
+            printf '<image x="0" y="0" width="2123" height="741" xlink:href="data:image/png;base64,'
+            base64 -w0 assets/berserk-banner.png
+            printf '" />\n'
+            cat <<'SVG'
+            <circle class="corona" cx="1375" cy="170" r="260" fill="url(#corona)"/>
+          </svg>
+          SVG
+          } > "$output"
+          test "$original_hash" = "$(sha256sum assets/berserk-banner.png)"
+          python3 - <<'PY'
+          import base64, xml.etree.ElementTree as ET
+          from pathlib import Path
+          root = ET.parse("assets/berserk-banner-animated.svg").getroot()
+          image = root.find("{http://www.w3.org/2000/svg}image")
+          data = image.attrib["{http://www.w3.org/1999/xlink}href"].split(",",1)[1]
+          assert base64.b64decode(data, validate=True) == Path("assets/berserk-banner.png").read_bytes(), "Original image mismatch"
+          PY
+      - name: Publish banner without changing the original PNG
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -i 's|src="assets/berserk-banner.png"|src="assets/berserk-banner-animated.svg"|' README.md
+          grep -Fq 'src="assets/berserk-banner-animated.svg"' README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/berserk-banner-animated.svg README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Animate original Berserk banner with crimson corona"
+            git push
+          fi

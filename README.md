@@ -1,6 +1,7 @@
 <div align="center">
   <img src="assets/eclipse.svg" width="100%" alt="The Black Swordsman — crimson eclipse, medieval sword and dark mountains" />
-  <h1>EFRAIN TORRES</h1>
+  <h1>THE BLACK SWORDSMAN</h1>
+  <p><b>EFRAIN TORRES</b></p>
   <p><b>Software developer in training · Perú</b></p>
   <p><i>STRUGGLE. ENDURE. SURVIVE.</i></p>
   <a href="https://efrainds3.github.io/"><img src="https://img.shields.io/badge/PORTFOLIO-8d2231?style=for-the-badge&logo=githubpages&logoColor=white" alt="Portfolio" /></a>
@@ -47,9 +48,28 @@ Languages represented in my public GitHub repositories:
 ## ✦ CHRONICLES · GITHUB STATS
 
 <div align="center">
-  <a href="https://github.com/EfrainDs3"><img src="https://github-readme-stats.vercel.app/api?username=EfrainDs3&amp;show_icons=true&amp;hide_border=true&amp;bg_color=101014&amp;title_color=e05260&amp;text_color=d1cbd0&amp;icon_color=c53645" width="100%" alt="GitHub statistics" /></a>
-  <a href="https://github.com/EfrainDs3?tab=repositories"><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=EfrainDs3&amp;layout=compact&amp;hide_border=true&amp;bg_color=101014&amp;title_color=e05260&amp;text_color=d1cbd0" width="100%" alt="Most used languages" /></a>
+
+| Public repositories | Contributions in preceding year | Followers |
+| :---: | :---: | :---: |
+| **9** | **264** | **1** |
+
 </div>
+
+<sub>Snapshot: 28 Dec 2026. The repository count includes this profile; contributions were observed before its creation.</sub>
+
+### MOST USED LANGUAGES
+
+Distribution by primary language across eight public projects, excluding this profile:
+
+| Language | Projects |
+| :--- | :--- |
+| Python | ███ 3 |
+| Java | ██ 2 |
+| Kotlin | █ 1 |
+| JavaScript | █ 1 |
+| HTML | █ 1 |
+
+<sub>Counts by repository, not code volume. <a href="https://github.com/EfrainDs3?tab=repositories">View source repositories</a>.</sub>
 
 ## ✦ THE LONG ROAD · ACTIVITY STREAK
 
@@ -65,11 +85,19 @@ Languages represented in my public GitHub repositories:
 
 ## ✦ TROPHIES
 
-<p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=EfrainDs3&amp;theme=darkhub&amp;no-frame=true&amp;no-bg=true&amp;column=3&amp;margin-w=8&amp;margin-h=8" width="100%" alt="GitHub profile trophies" />
-</p>
+<div align="center">
 
-<sub>Dynamic cards reflect publicly accessible GitHub data. See my <a href="https://github.com/EfrainDs3">GitHub activity</a> for the original source.</sub>
+| 🏆 Public project milestones | ✦ |
+| :--- | :---: |
+| Public projects before profile creation | **8** |
+| Public projects with at least one star | **4** |
+| Public portfolio | **Online link** |
+
+</div>
+
+<sub>Verified repository milestones, 28 Dec 2026. Not official GitHub achievement badges.</sub>
+
+<sub>The streak and activity graph use live public GitHub data; the other cards are dated snapshots. See my <a href="https://github.com/EfrainDs3">GitHub activity</a> for the original source.</sub>
 
 ---
 

@@ -1,0 +1,118 @@
+name: Eclipse profile metrics
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 0,12 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/eclipse-metrics.yml'
+permissions:
+  contents: write
+concurrency:
+  group: eclipse-profile-metrics
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate cards from public GitHub API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          from collections import Counter
+          from datetime import datetime, timezone
+          from html import escape
+          from pathlib import Path
+
+          owner = "EfrainDs3"
+          def fetch(path):
+              headers = {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + os.environ["GH_TOKEN"], "User-Agent": "eclipse-profile-metrics", "X-GitHub-Api-Version": "2022-11-28"}
+              with urllib.request.urlopen(urllib.request.Request("https://api.github.com" + path, headers=headers), timeout=30) as response:
+                  return json.load(response)
+
+          user = fetch("/users/" + owner)
+          repos = []
+          for page in range(1, 101):
+              batch = fetch(f"/users/{owner}/repos?type=owner&per_page=100&page={page}")
+              repos.extend(r for r in batch if not r["private"])
+              if len(batch) < 100:
+                  break
+          else:
+              raise RuntimeError("Repository pagination limit reached")
+          projects = [r for r in repos if r["name"].lower() != owner.lower()]
+          languages = Counter(r["language"] for r in projects if r["language"])
+          stars = sum(r["stargazers_count"] for r in repos)
+          followers = user["followers"]
+          forks = sum(r["forks_count"] for r in repos)
+          stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+          assets = Path("assets")
+          assets.mkdir(exist_ok=True)
+
+          def text(x, y, content, size=24, fill="#d8d3d4", weight="normal"):
+              return f'<text x="{x}" y="{y}" font-family="Arial,sans-serif" font-size="{size}" fill="{fill}" font-weight="{weight}">{escape(str(content))}</text>'
+
+          def base(title, h):
+              return [f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{h}" viewBox="0 0 1000 {h}"><rect width="1000" height="{h}" rx="18" fill="#101015"/><rect x="1" y="1" width="998" height="{h-2}" rx="18" fill="none" stroke="#70232c" stroke-width="2"/>', text(32, 48, title, 29, "#ed6272", "bold"), '<path d="M32 65H968" stroke="#5a2830"/>']
+
+          def finish(parts, height, name):
+              parts += [text(32, height-18, "Public GitHub API • " + stamp, 16, "#b0a1a6"), "</svg>"]
+              svg = "".join(parts)
+              import xml.etree.ElementTree as ET
+              ET.fromstring(svg)
+              (assets / name).write_text(svg, encoding="utf-8")
+
+          h = 194 + max(1, min(8, len(languages))) * 38 + 80
+          card = base("CHRONICLES | GITHUB STATISTICS", h)
+          for i, (label, count) in enumerate([("Public repositories", len(repos)), ("Stars received", stars), ("Followers", followers), ("Forks received", forks)]):
+              x = 32 + i * 238
+              card.append(f'<rect x="{x}" y="82" width="222" height="92" rx="10" fill="#1b171c" stroke="#39252a"/>')
+              card.extend([text(x+14, 112, label, 19, "#bfb4b8"), text(x+14, 154, count, 34, "#f3edf0", "bold")])
+          card.append(text(32, 213, "PRIMARY LANGUAGES | BY PUBLIC PROJECT COUNT", 22, "#ed6272", "bold"))
+          for i, (language, count) in enumerate(languages.most_common(8)):
+              y = 246 + 38 * i
+              card.extend([text(32, y+17, language[:24], 20), f'<rect x="240" y="{y}" width="630" height="19" rx="5" fill="#30232a"/>', f'<rect x="240" y="{y}" width="{round(630*count/max(1,len(projects)))}" height="19" rx="5" fill="#c43c4f"/>', text(900, y+17, count, 20, "#eebbc1")])
+          if not languages:
+              card.append(text(32, 263, "No primary languages yet", 20))
+          finish(card, h, "github-stats.svg")
+
+          milestones = [("The Forge", "Public projects", len(projects), 5), ("Crimson Star", "Stars received", stars, 5), ("The Arsenal", "Primary languages", len(languages), 3), ("The Fellowship", "Followers", followers, 5)]
+          trophy = base("TROPHIES | CUSTOM PUBLIC MILESTONES", 302)
+          for i, (name, label, value, goal) in enumerate(milestones):
+              x = 32+i*238
+              earned = value >= goal
+              color = "#e2c47a" if earned else "#b89aa3"
+              trophy.append(f'<rect x="{x}" y="83" width="222" height="174" rx="12" fill="#1b171c" stroke="{color}"/>')
+              trophy.append(f'<path d="M{x+94} 104h34v20q0 19-17 19t-17-19zM{x+94} 110h-8v10q0 10 10 10m32-20h8v10q0 10-10 10m-15 13v10m-13 0h26" fill="none" stroke="{color}" stroke-width="3" stroke-linecap="round"/>')
+              trophy.extend([text(x+14, 179, name, 22, color, "bold"), text(x+14, 204, label, 17), text(x+14, 228, f"{value}/{goal}  •  " + ("UNLOCKED" if earned else "IN PROGRESS"), 17, color, "bold")])
+          finish(trophy, 302, "github-trophies.svg")
+
+          readme = Path("README.md")
+          content = readme.read_text(encoding="utf-8")
+          def update_section(document, key, body):
+              start, end = f"<!-- AUTO-{key}:START -->", f"<!-- AUTO-{key}:END -->"
+              if document.count(start) != 1 or document.count(end) != 1:
+                  raise RuntimeError(f"Missing or duplicate {key} markers; refusing to overwrite README")
+              return re.sub(re.escape(start) + r".*?" + re.escape(end), lambda _: start + "\n\n" + body + "\n\n" + end, document, count=1, flags=re.S)
+
+          stat_alt = f"Public repos {len(repos)}, stars {stars}, followers {followers}, forks {forks}; primary languages by project count"
+          stats_body = f'<p align="center"><img src="assets/github-stats.svg" width="100%" alt="{escape(stat_alt)}" /></p>\n\n<sub>Updated {stamp}. Language distribution is by primary language across public projects, excluding this profile. Contributions and streak are shown separately. </sub>'
+          trophy_alt = "; ".join(f"{name}: {value}/{goal}" for name, label, value, goal in milestones)
+          trophy_body = f'<p align="center"><img src="assets/github-trophies.svg" width="100%" alt="{escape(trophy_alt)}" /></p>\n\n<sub>Custom milestones based on actual public data, not official GitHub achievement badges. Updated {stamp}.</sub>'
+          content = update_section(content, "STATS", stats_body)
+          content = update_section(content, "TROPHIES", trophy_body)
+          readme.write_text(content, encoding="utf-8")
+          PY
+      - name: Publish only generated profile assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/github-stats.svg assets/github-trophies.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh public Eclipse profile metrics"
+            git push
+          fi

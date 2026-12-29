@@ -52,7 +52,7 @@ Languages represented in my public GitHub repositories:
 
 <p align="center"><img src="assets/github-stats.svg" width="100%" alt="Public repos 9, stars 4, followers 1, forks 0; primary languages by project count" /></p>
 
-<sub>Updated 2026-12-29 07:01 UTC. Language distribution is by primary language across public projects, excluding this profile. Contributions and streak are shown separately. </sub>
+<sub>Updated 2026-12-29 19:55 UTC. Language distribution is by primary language across public projects, excluding this profile. Contributions and streak are shown separately. </sub>
 
 <!-- AUTO-STATS:END -->
 
@@ -74,7 +74,7 @@ Languages represented in my public GitHub repositories:
 
 <p align="center"><img src="assets/github-trophies.svg" width="100%" alt="The Forge: 8/5; Crimson Star: 4/5; The Arsenal: 5/3; The Fellowship: 1/5" /></p>
 
-<sub>Custom milestones based on actual public data, not official GitHub achievement badges. Updated 2026-12-29 07:01 UTC.</sub>
+<sub>Custom milestones based on actual public data, not official GitHub achievement badges. Updated 2026-12-29 19:55 UTC.</sub>
 
 <!-- AUTO-TROPHIES:END -->
 

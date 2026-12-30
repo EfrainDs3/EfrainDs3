@@ -50,9 +50,9 @@ Languages represented in my public GitHub repositories:
 
 <!-- AUTO-STATS:START -->
 
-<p align="center"><img src="assets/github-stats.svg" width="100%" alt="Public repos 8, stars 3, followers 1, forks 0; primary languages by project count" /></p>
+<p align="center"><img src="assets/github-stats.svg" width="100%" alt="Public repos 9, stars 3, followers 1, forks 0; primary languages by project count" /></p>
 
-<sub>Updated 2026-12-30 06:17 UTC. Language distribution is by primary language across public projects, excluding this profile. Contributions and streak are shown separately. </sub>
+<sub>Updated 2026-12-30 23:41 UTC. Language distribution is by primary language across public projects, excluding this profile. Contributions and streak are shown separately. </sub>
 
 <!-- AUTO-STATS:END -->
 
@@ -72,9 +72,9 @@ Languages represented in my public GitHub repositories:
 
 <!-- AUTO-TROPHIES:START -->
 
-<p align="center"><img src="assets/github-trophies.svg" width="100%" alt="The Forge: 7/5; Crimson Star: 3/5; The Arsenal: 4/3; The Fellowship: 1/5" /></p>
+<p align="center"><img src="assets/github-trophies.svg" width="100%" alt="The Forge: 8/5; Crimson Star: 3/5; The Arsenal: 4/3; The Fellowship: 1/5" /></p>
 
-<sub>Custom milestones based on actual public data, not official GitHub achievement badges. Updated 2026-12-30 06:17 UTC.</sub>
+<sub>Custom milestones based on actual public data, not official GitHub achievement badges. Updated 2026-12-30 23:41 UTC.</sub>
 
 <!-- AUTO-TROPHIES:END -->
 
